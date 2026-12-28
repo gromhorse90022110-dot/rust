@@ -1,16 +1,11 @@
-name: Build Android APK
-on: [push]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    container:
-      image: notfl3/cargo-apk:latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: rustup update stable && rustup target add aarch64-linux-android
-      - run: cargo quad-apk build --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: my-rust-apk
-          path: target/android-artifacts/release/apk/*.apk
-          
+[package]
+name = "my_rust_app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+fontdue = "=0.9.3"
+
+[package.metadata.android]
+build_targets = ["aarch64-linux-android"]
