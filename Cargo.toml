@@ -8,6 +8,9 @@ macroquad = "=0.4.13"
 fontdue = "=0.9.3"
 
 [package.metadata.android]
+label = "My Rust App"
+min_sdk_version = 24
+target_sdk_version = 35
 build_targets = ["aarch64-linux-android"]
 
 [package.metadata.android.activity_attributes]
